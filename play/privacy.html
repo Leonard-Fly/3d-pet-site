@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#efe8df" />
+  <meta name="description" content="3D Pet 网页游戏的隐私说明，介绍本机数据处理和可选联机功能。" />
+  <title>网页隐私说明 · 3D Pet</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif; color: #352d29; background: #efe8df; font-synthesis: none; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: max(24px, env(safe-area-inset-top)) 18px max(32px, env(safe-area-inset-bottom)); background: radial-gradient(ellipse at 50% 0%, #fff8ef 0, #efe8df 58%, #e9d4bf 100%); }
+    main { width: min(760px, 100%); margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 8px 0 22px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 750; letter-spacing: .02em; }
+    .paw { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 14px; background: #c36d52; color: #fffaf5; font-size: 20px; }
+    a { color: #a6533d; text-underline-offset: 3px; }
+    .back { font-size: 14px; font-weight: 650; }
+    article { padding: clamp(22px, 5vw, 42px); border: 1px solid rgba(255,255,255,.8); border-radius: 26px; background: rgba(255,250,245,.94); box-shadow: 0 18px 60px rgba(96,65,44,.12); }
+    h1 { margin: 0; font-size: clamp(28px, 6vw, 38px); letter-spacing: -.03em; }
+    .date { margin: 10px 0 26px; color: #89796f; font-size: 14px; }
+    h2 { margin: 28px 0 9px; font-size: 19px; }
+    p, li { font-size: 16px; line-height: 1.75; }
+    p { margin: 9px 0; }
+    ul { padding-left: 22px; margin: 8px 0; }
+    li + li { margin-top: 6px; }
+    .notice { padding: 14px 16px; border-radius: 16px; background: #f4ebe2; color: #67564b; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; overflow-wrap: anywhere; }
+    footer { padding: 18px 4px 0; color: #78695f; font-size: 13px; line-height: 1.6; }
+    @media (max-width: 520px) { body { padding-left: 12px; padding-right: 12px; } article { border-radius: 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="paw" aria-hidden="true">🐾</span><span>3D Pet · Web</span></div>
+      <a class="back" href="./">返回游戏</a>
+    </header>
+    <article>
+      <h1>网页隐私说明</h1>
+      <p class="date">更新日期：2026 年 12 月 28 日</p>
+      <p class="notice">3D Pet 网页版不要求注册或登录。宠物照片、视频和模型由浏览器在你的设备上处理；只有你主动开启“做客”联机时，页面才会连接宠物中继服务。</p>
+
+      <h2>在设备上处理和保存的数据</h2>
+      <p>网页不会把你选择的宠物照片、视频或 3D 模型上传到 3D Pet 服务器。外观分析在浏览器中完成；宠物状态、名称、外观设置和聊天记忆保存在当前浏览器的本地存储中。导入的模型文件保存在浏览器 IndexedDB，供下次打开时恢复。</p>
+
+      <h2>可选的“做客”联机</h2>
+      <p>首次使用联机做客时，页面会说明功能并等待你主动开启。开启后，页面通过加密 WebSocket 连接 <code>pico-pet-link.onrender.com</code> 中继服务，用于好友、邀请、宠物做客和状态同步。联机消息可能包含随机生成的联机标识、宠物品种与外观、性格、在线状态、你设置的宠物名称，以及好友邀请或游戏事件。名称只会在联机互动需要时提供给好友。</p>
+      <p>联机做客不会发送宠物照片、视频、扫描图像、3D 模型、麦克风录音或你与宠物的普通聊天内容。连接该服务时，托管或网络服务提供方可能处理维持连接所需的 IP 地址、连接时间等技术信息；其处理受相应服务条款和隐私政策约束。你可以在游戏的“做客”设置中关闭联机并清除联机资料。</p>
+
+      <h2>第三方服务、统计和付款</h2>
+      <p>网页端不使用广告、访问统计、云端 AI 或网页付款服务。进入兼容的 WebXR 模式时，浏览器可能从 WebXR 控制器模型资源托管方读取设备控制器所需的配置或模型资源；该请求不包含你的宠物媒体。页面中的 GitHub、App Store 等链接只会在你主动打开后访问相应网站。</p>
+
+      <h2>麦克风与聊天</h2>
+      <p>网页端的聊天文字和快捷话语在本机处理；网页版不请求麦克风权限，也不提供网页语音识别。iOS App 的系统语音识别属于 App 功能，不由本网页调用。</p>
+
+      <h2>清除本机数据</h2>
+      <p>你可以在浏览器的站点设置中清除 3D Pet 的网站数据。清除后，保存在该浏览器中的宠物设置、互动记忆、联机资料和已导入模型会一并移除。联机资料也可在游戏的“做客”设置中清除。</p>
+
+      <h2>联系</h2>
+      <p>如有隐私问题，请联系 <a href="mailto:liuguoqiang12552138@gmail.com">liuguoqiang12552138@gmail.com</a>。</p>
+    </article>
+    <footer>本说明适用于 3D Pet 网页版。iOS App 的数据处理说明请查看 <a href="https://pet-privacy-policy.navyshark128.chatgpt.site/">iOS App 隐私政策</a>。</footer>
+  </main>
+</body>
+</html>

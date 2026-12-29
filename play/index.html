@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN" class="ios-app web-app">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>3D Pet</title>
+    <meta name="description" content="在浏览器里领养一只会回应你的 3D 猫咪或狗狗。抚摸、照料、玩耍，或从照片和 3D 模型创建专属宠物。" />
+    <meta name="theme-color" content="#efe8df" />
+    <script type="module" crossorigin src="./assets/index-CLzQMcu1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-TS5KpF_K.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="bootVeil" role="status"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg><p>正在回家的路上…</p></div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></symbol>
+      <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M5.6 6.6c3.6 2.6 3.6 8.200 0 10.800M18.400 6.600c-3.600 2.600-3.600 8.200 0 10.800"/></symbol>
+      <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.500 11.500h17l-1.600 6.200a1.800 1.800 0 0 1-1.750 1.300H6.850a1.800 1.800 0 0 1-1.750-1.300z"/><path d="M8 8.200c0-1.400 1.300-1.400 1.300-2.800M12.500 8.200c0-1.400 1.300-1.400 1.300-2.800"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.800A2.800 2.800 0 0 1 6.800 4h10.400A2.800 2.800 0 0 1 20 6.800v6.400a2.800 2.800 0 0 1-2.800 2.800H11l-4.400 3.700V16A2.700 2.700 0 0 1 4 13.200z"/><path d="M8.500 10h.01M12 10h.01M15.500 10h.01"/></symbol>
+      <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="7" cy="10.300" rx="1.700" ry="2.200"/><ellipse cx="10.300" cy="6.700" rx="1.700" ry="2.300"/><ellipse cx="14.200" cy="6.700" rx="1.700" ry="2.300"/><ellipse cx="17.400" cy="10.300" rx="1.700" ry="2.200"/><path d="M12.200 11.800c2.600 0 4.700 2.700 4.700 4.900 0 1.700-1.300 2.500-2.700 2.200-1.300-.3-2.700-.3-4 0-1.400.3-2.700-.5-2.700-2.200 0-2.200 2.100-4.900 4.700-4.900z"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4.500 9.500v5h3l4.500 3.700V5.800L7.500 9.500z"/><path d="M15.300 9.200a4 4 0 0 1 0 5.600M17.800 6.800a7.300 7.300 0 0 1 0 10.400"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4.500 9.500v5h3l4.500 3.700V5.800L7.500 9.500z"/><path d="M15.500 9.800l4.400 4.400M19.900 9.800l-4.400 4.400"/></symbol>
+      <symbol id="i-island" viewBox="0 0 24 24"><rect x="6" y="2.800" width="12" height="18.400" rx="3"/><rect x="9.200" y="5.200" width="5.600" height="2.300" rx="1.150" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-yarn" viewBox="0 0 24 24"><circle cx="11" cy="11.500" r="7.300"/><path d="M5.500 7.500c4 .5 8.500 4 10.600 9.200M8.700 4.700c3.700 1.300 7.300 4.300 9.200 7.600M4 13c3 .6 5.700 2.700 7 5.700M14.500 18c1.800 1.600 4 1.700 6 .8"/></symbol>
+      <symbol id="i-disc" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4.600"/><ellipse cx="12" cy="11" rx="5" ry="2"/></symbol>
+      <symbol id="i-laser" viewBox="0 0 24 24"><circle cx="16.500" cy="16.500" r="2" fill="currentColor"/><path d="M4 4l6.500 6.500M16.500 11.500v1M21.500 16.500h-1M13 20l.7-.7M20 13l-.7.7"/></symbol>
+      <symbol id="i-hide" viewBox="0 0 24 24"><path d="M4 20V10.500L12 4.500l8 6V20z"/><path d="M9.200 14.300v-1.600l1.500 1h2.600l1.500-1v1.600a2.800 2.800 0 0 1-5.600 0z"/></symbol>
+      <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M6 11V8.300A2.300 2.300 0 0 1 8.300 6h7.400A2.300 2.300 0 0 1 18 8.300V11"/><path d="M3.500 12.500a1.900 1.900 0 0 1 3.800 0V14h9.400v-1.500a1.900 1.900 0 0 1 3.800 0V18h-17zM6 18v1.500M18 18v1.500"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12.500c2.300-3.700 5.300-5.500 9-5.500s6.700 1.800 9 5.500c-2.300 3.700-5.300 5.500-9 5.500s-6.700-1.800-9-5.500z"/><circle cx="12" cy="12.500" r="2.600"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="8.500" rx="2.200"/><path d="M8.700 11V8.300a3.300 3.300 0 0 1 6.600 0V11"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.500 12.500l4.200 4.200 8.800-9.200"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7.500 10l4.500 4.500L16.500 10"/></symbol>
+      <symbol id="i-door" viewBox="0 0 24 24"><path d="M4 20h16M6.500 20V5.800A1.800 1.800 0 0 1 8.300 4h7.400a1.800 1.800 0 0 1 1.800 1.800V20"/><path d="M14 12.200h.01"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M14 6.500L8.500 12l5.500 5.500"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM11 5v6M4 11h7M11 14.500V19M15 11h5"/></symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3.500 19V6.500M3.500 16h17M20.500 19v-5a3 3 0 0 0-3-3H10v5"/><circle cx="6.900" cy="12.600" r="1.700"/></symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5.500" y="5" width="13" height="9.500" rx="1.600"/><path d="M3 18.500h18"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11.500" rx="2"/><path d="M9 8V6a1.600 1.600 0 0 1 1.600-1.600h2.800A1.600 1.600 0 0 1 15 6v2M4 13h16"/></symbol>
+      <symbol id="i-meal" viewBox="0 0 24 24"><path d="M7.500 4v16M5 4v4.500a2.500 2.500 0 0 0 5 0V4M17 20V4c-2.200.900-3.200 3.300-3.200 6.300 0 1.900 1.200 2.900 3.200 2.900"/></symbol>
+      <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3.500 12h17v1.500a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5zM6 12V6.300A2.300 2.300 0 0 1 8.300 4c1.100 0 2 .800 2.200 1.800M7 18.500l-.8 1.500M17 18.500l.8 1.500"/></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.900"/><path d="M4.800 20c.6-4 3.500-6.200 7.200-6.200s6.600 2.200 7.200 6.200"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.300h3.300L8.800 6h6.400l1.500 2.300H20V18.500H4z"/><circle cx="12" cy="13" r="3.200"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 9h16v4H4zM5.500 13v7h13v-7M12 9v11M12 9c-1.500-4-6-5-6-2.300C6 8.500 9 9 12 9zm0 0c1.500-4 6-5 6-2.300C18 8.500 15 9 12 9z"/></symbol>
+      <symbol id="i-wear" viewBox="0 0 24 24"><path d="M9 4 4 7l1.700 4L8 10v10h8V10l2.300 1L20 7l-5-3a3 3 0 0 1-6 0z"/></symbol>
+      <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 10.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8.500M4 9l1.600-4.300A1 1 0 0 1 6.550 4h10.900a1 1 0 0 1 .95.700L20 9M4 9a2.670 2.670 0 0 0 5.330 0 2.670 2.670 0 0 0 5.340 0A2.670 2.670 0 0 0 20 9zM10 20v-4.500h4V20"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.500 5h2.200l2.200 9.500h9.300l2-7H6.600"/><circle cx="9" cy="18.500" r="1.300"/><circle cx="16" cy="18.500" r="1.300"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8.200L12 4l8 4.200v7.900L12 20.200l-8-4.100zM4 8.200l8 4.100 8-4.100M12 12.300v7.900M8 6.100l8 4.100v3"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3.500 6.500h10v10h-10zM13.500 10h3.800l3.200 3.200v3.300h-7"/><circle cx="7.500" cy="17" r="1.700" fill="#fff"/><circle cx="17" cy="17" r="1.700" fill="#fff"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M6.500 3.800h11v16.400l-2.750-1.700-2.750 1.700-2.750-1.700-2.750 1.700zM9.500 8.500h5M9.500 12h5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.2M12 7.8h.01"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8.5 8.5M18 13.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4.5"/></symbol>
+    </defs></svg>
+    <div id="ui">
+      <section class="card sheet" id="control" aria-hidden="true">
+        <div class="sheet-head"><h1>我的伙伴</h1><button class="sheet-close" type="button" data-close="control" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+        <div class="pet-pager" id="petPager" role="region" aria-label="左右滑动选择伙伴">
+          <button type="button" class="pager-nav" id="petPrev" aria-label="上一个"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button>
+          <div class="pet-track" id="petTrack" tabindex="0"></div>
+          <button type="button" class="pager-nav" id="petNext" aria-label="下一个"><svg class="ic flip" aria-hidden="true"><use href="#i-back"/></svg></button>
+        </div>
+        <div class="pet-dots" id="petDots" aria-hidden="true"></div>
+        <div class="row" id="petButtons"></div>
+        <div class="row" id="variantButtons"></div>
+        <div class="interaction-mode" role="group" aria-label="交互方式">
+          <button id="petMode" class="mode-button selected" type="button" aria-pressed="true"><span>♡</span> 抚摸互动</button>
+          <button id="viewMode" class="mode-button" type="button" aria-pressed="false"><span>↻</span> 转动视角</button>
+        </div>
+        <button id="photoPetButton" class="photo-pet-button" type="button">
+          <span class="photo-pet-icon">✦</span>
+          <span class="photo-pet-copy"><strong>用照片/视频创建宠物</strong><small>识别后可微调毛色、鼻色、眼睛和发腮</small></span>
+          <span class="photo-pet-arrow" aria-hidden="true">›</span>
+        </button>
+        <button id="photoEditButton" class="photo-pet-button photo-edit-button" type="button" hidden>
+          <span class="photo-pet-icon edit-icon">✎</span>
+          <span class="photo-pet-copy"><strong>微调自制宠物外观</strong><small>修改毛色、鼻色、眼睛大小和脸部发腮</small></span>
+          <span class="photo-pet-arrow" aria-hidden="true">›</span>
+        </button>
+        <button id="modelPetButton" class="photo-pet-button model-pet-button" type="button">
+          <span class="photo-pet-icon model-icon">◇</span>
+          <span class="photo-pet-copy"><strong>导入 3D 模型</strong><small>GLB / USDZ / glTF / OBJ / FBX 等主流格式</small></span>
+          <span class="photo-pet-arrow" aria-hidden="true">›</span>
+        </button>
+        <button id="modelExportButton" class="photo-pet-button model-export-button" type="button" hidden>
+          <span class="photo-pet-icon export-icon">⇧</span>
+          <span class="photo-pet-copy"><strong>导出为 USDZ</strong><small>转换当前模型，供 Apple Quick Look 使用</small></span>
+          <span class="photo-pet-arrow" aria-hidden="true">›</span>
+        </button>
+        <select id="quality" class="visually-hidden" aria-hidden="true" tabindex="-1">
+          <option value="12">12</option><option value="20" selected>20</option><option value="28">28</option><option value="32">32</option>
+        </select>
+      </section>
+
+      <section class="card is-collapsed" id="status">
+        <div class="mood"><span id="petName"></span><b id="moodLabel"></b></div>
+        <div class="bars" id="bars"></div>
+      </section>
+
+      <section class="card" id="logCard">
+        <h2>互动记录</h2>
+        <ol id="log"></ol>
+      </section>
+
+      <section class="card" id="help">
+        <h2>触摸方式 <small>(参考 aibo 触摸传感)</small></h2>
+        <ul>
+          <li><b>拖动</b> 抚摸:头、下巴、脸颊、背、肚子…每处反应不同</li>
+          <li><b>单击</b> 轻拍:表扬 / 打招呼;点鼻子试试</li>
+          <li><b>按住不动</b>:手掌安抚 / 握爪</li>
+          <li><b>快速连点 3 下</b> 或 <b>Shift+单击</b>:打(训斥)</li>
+          <li>右键拖动旋转视角,滚轮缩放</li>
+          <li>VR / MR:用手指或手柄直接触摸,手柄会传来呼噜震动</li>
+        </ul>
+      </section>
+    </div>
+
+    <button id="statusToggle" class="status-pill glass" type="button" aria-expanded="false" aria-controls="status" aria-label="显示状态">
+      <span class="pill-rings" id="pillRings"><i id="ringFood" title="饱腹"></i><i id="ringWater" title="饮水"></i></span>
+      <span class="pill-text"><strong id="pillName"></strong><small id="pillMood"></small></span>
+      <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+    </button>
+    <div class="top-actions">
+      <button id="visitToggle" class="round glass" type="button" aria-label="做客" aria-expanded="false" aria-controls="visitSheet"><svg class="ic" aria-hidden="true"><use href="#i-door"/></svg><b id="visitBadge" hidden></b></button>
+      <button id="presenceToggle" class="round glass presence-toggle" type="button" aria-label="开启灵动岛常驻" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-island"/></svg><span id="presenceLabel" class="visually-hidden">灵动岛</span></button>
+      <button id="soundToggle" class="round glass" type="button" aria-label="关闭声音" aria-pressed="true"><svg class="ic" aria-hidden="true"><use id="soundIcon" href="#i-sound"/></svg><span id="soundLabel" class="visually-hidden">声音</span></button>
+      <button id="aboutToggle" class="round glass" type="button" aria-label="关于开发者" aria-expanded="false" aria-controls="aboutSheet"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button>
+    </div>
+
+    <nav id="tabbar" class="glass" aria-label="功能">
+      <button id="goalsToggle" type="button" aria-expanded="false" aria-controls="goalsSheet"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>心愿</span><b id="goalsBadge" hidden></b></button>
+      <button id="playToggle" type="button" aria-expanded="false" aria-controls="playSheet"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg><span>玩耍</span></button>
+      <button id="careToggle" type="button" aria-expanded="false" aria-controls="careSheet"><svg class="ic" aria-hidden="true"><use href="#i-bowl"/></svg><span>照料</span></button>
+      <button id="chatToggle" type="button" aria-expanded="false" aria-controls="chatSheet"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>聊天</span></button>
+      <button id="controlToggle" type="button" aria-expanded="false" aria-controls="control"><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg><span>伙伴</span></button>
+    </nav>
+
+    <section id="goalsSheet" class="sheet glass" role="dialog" aria-labelledby="goalsTitle" aria-hidden="true">
+      <div class="sheet-head"><h2 id="goalsTitle">今日心愿</h2><button class="sheet-close" type="button" data-close="goals" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="goalsContent"></div>
+    </section>
+    <section id="playSheet" class="sheet glass" role="dialog" aria-labelledby="playTitle" aria-hidden="true">
+      <div class="sheet-head"><h2 id="playTitle">一起玩</h2><button class="sheet-close" type="button" data-close="play" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="playContent" class="tiles"></div>
+    </section>
+    <section id="careSheet" class="sheet glass" role="dialog" aria-labelledby="careSheetTitle" aria-hidden="true">
+      <div class="sheet-head"><h2 id="careSheetTitle">照料</h2><button id="careSheetClose" class="sheet-close" type="button" data-close="care" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="careContent" class="care-content"></div>
+    </section>
+    <section id="chatSheet" class="sheet glass chat-sheet" role="dialog" aria-labelledby="chatSheetTitle" aria-hidden="true">
+      <div class="sheet-head"><h2 id="chatSheetTitle">跟它聊天</h2>
+        <div class="chat-header-actions">
+          <button id="chatMemoryButton" class="chat-memory-button" type="button" aria-pressed="false">它记得的事</button>
+          <button id="chatSheetClose" class="sheet-close" type="button" data-close="chat" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <div id="chatMemory" class="chat-memory" hidden>
+        <ul id="chatFacts"></ul>
+        <p class="chat-privacy">记忆只保存在这台设备上，不会上传。</p>
+        <button id="chatErase" class="care-action chat-erase" type="button">清除它的记忆</button>
+      </div>
+      <ol id="chatLog" class="chat-log" aria-live="polite"></ol>
+      <div id="chatPhrases" class="chat-phrases" role="group" aria-label="快捷话语"></div>
+      <form id="chatForm" class="chat-input-row" autocomplete="off">
+        <button id="chatMic" class="chat-mic" type="button" aria-label="按住说话"><span class="chat-mic-icon">🎙</span><span id="chatMicLabel">按住说话</span></button>
+        <input id="chatInput" class="chat-input" type="text" maxlength="40" enterkeyhint="send" placeholder="跟它说点什么…" />
+        <button class="chat-send" type="submit" aria-label="发送">➤</button>
+      </form>
+      <p id="chatStatus" class="chat-status">它能听懂打招呼、夸奖、坐下、握手、转圈、问它饿不饿等几十种意思。</p>
+    </section>
+
+    <section id="visitSheet" class="sheet glass visit-sheet" role="dialog" aria-labelledby="visitTitle" aria-hidden="true">
+      <div class="sheet-head"><button id="visitBack" class="sheet-close" type="button" data-v="home" aria-label="返回" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><h2 id="visitTitle">做客</h2><button class="sheet-close" type="button" data-close="visit" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="visitContent"></div>
+    </section>
+    <section id="treatSheet" class="sheet glass" role="dialog" aria-labelledby="treatTitle" aria-hidden="true">
+      <div class="sheet-head"><h2 id="treatTitle">特别加餐</h2><button class="sheet-close" type="button" data-close="treat" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="treatContent"></div>
+    </section>
+    <section id="wearSheet" class="sheet glass" role="dialog" aria-labelledby="wearTitle" aria-hidden="true">
+      <div class="sheet-head"><h2 id="wearTitle">衣橱</h2><button class="sheet-close" type="button" data-close="wear" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="wearContent"></div>
+    </section>
+    <section id="shopSheet" class="sheet glass shop-sheet" role="dialog" aria-labelledby="shopTitle" aria-hidden="true">
+      <div class="sheet-head"><button id="shopBack" class="sheet-close" type="button" data-shop="back" aria-label="返回" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><h2 id="shopTitle">宠物商店</h2>
+        <button class="sheet-close" type="button" data-shop="cart" aria-label="购物车"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><b id="cartBadge" hidden></b></button>
+        <button class="sheet-close" type="button" data-shop="orders" aria-label="我的订单"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><b id="ordersBadge" hidden></b></button>
+        <button class="sheet-close" type="button" data-close="shop" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="shopContent"></div>
+    </section>
+    <section id="houseSheet" class="sheet glass" role="dialog" aria-labelledby="houseTitle" aria-hidden="true">
+      <div class="sheet-head"><h2 id="houseTitle">我们的家</h2><button class="sheet-close" type="button" data-close="house" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="houseContent"></div>
+    </section>
+    <section id="ownerSheet" class="sheet glass" role="dialog" aria-labelledby="ownerTitle" aria-hidden="true">
+      <div class="sheet-head"><button class="sheet-close" type="button" data-house="back" aria-label="返回"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><h2 id="ownerTitle">打扮主人</h2><button class="sheet-close" type="button" data-close="owner" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div id="ownerContent"></div>
+    </section>
+    <section id="aboutSheet" class="sheet glass" role="dialog" aria-labelledby="aboutTitle" aria-hidden="true">
+      <div class="sheet-head"><h2 id="aboutTitle">关于开发者</h2><button class="sheet-close" type="button" data-close="about" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="about-content">
+        <div class="dev-card">
+          <div class="dev-avatar" aria-hidden="true">GL</div>
+          <div class="dev-meta">
+            <strong>Guoqiang Liu（刘国强）</strong>
+            <small>独立开发者 · @Leonard-Fly</small>
+          </div>
+          <a class="dev-github" href="https://github.com/Leonard-Fly" target="_blank" rel="noopener noreferrer">GitHub<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </div>
+        <p class="web-privacy-link"><a href="./privacy.html">网页隐私说明</a><span> · 网页端不使用访问统计或广告追踪</span></p>
+        <div class="web-cta-card">
+          <strong>3D Pet 完整版 App</strong>
+          <p>Web 端已开放 3D 抚摸、喂食、玩耍、照片建宠与免费试穿。特别加餐、衣橱正式购买、灵动岛常驻、系统提醒与 iPhone 扫描建宠为 App 专属功能，敬请下载完整版 App 体验。</p>
+          <a class="web-app-link" href="https://apps.apple.com/app/id6846058262" target="_blank" rel="noopener noreferrer">前往 App Store <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </div>
+        <h3 class="dev-section-title">更多作品</h3>
+        <div class="dev-work-groups">
+          <section class="dev-work-group" aria-labelledby="devGamesTitle">
+            <h4 class="dev-work-group-title" id="devGamesTitle">游戏</h4>
+            <div class="dev-work-grid">
+              <a class="work-item" href="https://stayaway-clockout.navyshark128.chatgpt.site/" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge" aria-hidden="true">🚪</span>
+                <span class="work-copy"><strong>Stay Away</strong><small>准时下班 · Web 互动游戏</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+              <a class="work-item" href="https://apps.apple.com/app/id6835015471" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge" aria-hidden="true">🏞️</span>
+                <span class="work-copy"><strong>山海经·山海行记</strong><small>山海探索与异兽伙伴冒险 · App Store</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+            </div>
+          </section>
+          <section class="dev-work-group" aria-labelledby="devAppsTitle">
+            <h4 class="dev-work-group-title" id="devAppsTitle">应用</h4>
+            <div class="dev-work-grid">
+              <a class="work-item" href="https://apps.apple.com/app/id6843665832" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge" aria-hidden="true">🧭</span>
+                <span class="work-copy"><strong>Tabiji</strong><small>日本文化旅行 · App Store</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+              <a class="work-item" href="https://apps.apple.com/app/id6846058262" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge" aria-hidden="true">🐾</span>
+                <span class="work-copy"><strong>3D Pet</strong><small>虚拟猫狗 · iOS App</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+              <a class="work-item" href="https://apps.apple.com/app/id6773267325" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge" aria-hidden="true">📜</span>
+                <span class="work-copy"><strong>诗游中国</strong><small>跟着古诗词地图漫游中国 · App Store</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+              <a class="work-item" href="https://recodot.app/" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge work-badge-rec" aria-hidden="true">◉</span>
+                <span class="work-copy"><strong>Recodot</strong><small>AI 推荐监测与产品可见度分析</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+            </div>
+          </section>
+          <section class="dev-work-group" aria-labelledby="devSitesTitle">
+            <h4 class="dev-work-group-title" id="devSitesTitle">网站</h4>
+            <div class="dev-work-grid">
+              <a class="work-item" href="https://recodot.app/" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge work-badge-rec" aria-hidden="true">◉</span>
+                <span class="work-copy"><strong>Recodot</strong><small>recodot.app · AI 推荐监测</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+              <a class="work-item" href="https://stayaway-clockout.navyshark128.chatgpt.site/" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge" aria-hidden="true">🚪</span>
+                <span class="work-copy"><strong>Stay Away</strong><small>Web · 今天也要准时下班</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+              <a class="work-item" href="https://tabiji-d63a5.web.app/travel/" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge" aria-hidden="true">🧭</span>
+                <span class="work-copy"><strong>Tabiji</strong><small>日本文化旅行指南与社区</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+              <a class="work-item" href="https://pet3d.navyshark128.chatgpt.site/" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge" aria-hidden="true">🐾</span>
+                <span class="work-copy"><strong>3D Pet</strong><small>当前网页游戏 · 虚拟猫狗互动</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+              <a class="work-item" href="https://leonard-fly.github.io/robobench/" target="_blank" rel="noopener noreferrer">
+                <span class="work-badge" aria-hidden="true">🤖</span>
+                <span class="work-copy"><strong>RoboBench</strong><small>具身智能与机器人基准评测数据库</small></span>
+                <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <div id="wipe" aria-hidden="true"><span></span></div>
+    <div id="roomPill" class="glass" role="group" aria-label="房间"><button type="button" data-room="-1" aria-label="上一个房间"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" id="roomName" data-room="map" aria-controls="houseSheet"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span><strong></strong><small></small></span></button><button type="button" data-room="1" aria-label="下一个房间"><svg class="ic flip" aria-hidden="true"><use href="#i-back"/></svg></button></div>
+    <button id="parcelPill" class="glass" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span id="parcelPillText"></span></button>
+    <div id="visitBar" class="glass" hidden></div>
+    <section id="awayCard" class="glass" hidden></section>
+    <div id="smsCard" class="glass" role="alert"></div>
+
+    <div id="playHud" class="glass" hidden><span id="playHudText"></span><button id="playHudAgain" type="button" hidden></button><button id="playHudEnd" type="button">结束</button></div>
+    <div id="toast" class="glass" role="status" aria-live="polite"></div>
+    <div id="cover" aria-hidden="true"><div class="lid top"></div><div class="lid bottom"></div><div class="count"><small id="coverText"></small><strong id="coverCount"></strong></div></div>
+    <input id="photoPetInput" type="file" accept="image/*,video/mp4,video/quicktime,.mov,.m4v,.webm" hidden />
+    <input id="modelPetInput" type="file" multiple accept=".glb,.gltf,.usdz,.obj,.fbx,.dae,.stl,.ply,.3mf,.bin,.mtl,.png,.jpg,.jpeg,.webp,.tga,.bmp,.dds,.ktx2" hidden />
+    <div id="photoLiveHint" class="photo-live-hint glass" aria-hidden="true"><i></i><span>实时 3D 预览 · 拖动旋转查看</span></div>
+    <div id="photoPetSheet" class="photo-sheet-backdrop" aria-hidden="true">
+      <section class="photo-sheet" role="dialog" aria-modal="true" aria-labelledby="photoSheetTitle">
+        <div class="photo-sheet-top">
+          <div class="photo-sheet-grabber"></div>
+          <header class="photo-sheet-header">
+            <div class="photo-header-main">
+              <img id="photoThumbMini" class="photo-thumb-mini" alt="参考照片" hidden />
+              <div class="photo-header-copy">
+                <span class="eyebrow">PHOTO TO PET</span>
+                <h2 id="photoSheetTitle">从照片创建宠物</h2>
+                <small id="photoSummaryLine" class="photo-summary-line" hidden></small>
+              </div>
+            </div>
+            <div class="photo-header-actions">
+              <button id="photoReplaceInline" class="photo-pill-btn" type="button" hidden>换图</button>
+              <button id="photoSheetClose" class="photo-sheet-close" type="button" aria-label="关闭">×</button>
+            </div>
+          </header>
+          <div id="photoTabs" class="photo-tabs" role="tablist" aria-label="外观分类" hidden>
+            <button type="button" role="tab" data-photo-tab="coat" aria-selected="true">毛色</button>
+            <button type="button" role="tab" data-photo-tab="face" aria-selected="false">五官</button>
+            <button type="button" role="tab" data-photo-tab="form" aria-selected="false">形态</button>
+          </div>
+        </div>
+        <div class="photo-sheet-body">
+          <p class="photo-privacy">照片只在这台设备上分析，不会上传。</p>
+          <div id="photoUploadStage" class="photo-upload-stage">
+            <img id="photoPreview" alt="宠物照片预览" />
+            <div id="photoPlaceholder" class="photo-placeholder"><span>＋</span><strong>选择一张清晰的宠物照片</strong><small>建议主体完整、光线明亮、背景简单</small></div>
+            <button id="photoReplaceButton" class="photo-replace-button" type="button">更换照片</button>
+          </div>
+          <div id="photoCustomPanel" class="photo-custom-panel" hidden>
+            <div class="photo-tab-pane is-active" data-photo-pane="coat">
+              <div id="photoCoatPresets" class="photo-presets" role="group" aria-label="毛色预设"></div>
+              <div class="photo-color-grid" aria-label="自定义毛色">
+                <label class="photo-color-chip"><input id="photoBodyColor" type="color" value="#e7e6e3" /><span>主毛色</span></label>
+                <label class="photo-color-chip"><input id="photoFaceColor" type="color" value="#ebeae7" /><span>脸部</span></label>
+                <label class="photo-color-chip"><input id="photoLightColor" type="color" value="#efeeeb" /><span>浅色区</span></label>
+                <label class="photo-color-chip"><input id="photoShadowColor" type="color" value="#6c707a" /><span>毛尖/纹</span></label>
+              </div>
+              <div class="photo-custom-foot">
+                <span class="photo-mini-tip">点色块精细调色 · 3D 实时同步</span>
+                <button id="photoResetLook" class="photo-reset-btn" type="button">恢复识别色</button>
+              </div>
+            </div>
+            <div class="photo-tab-pane" data-photo-pane="face">
+              <div class="photo-custom-row">
+                <label class="photo-row-label" for="photoEyeColor">眼睛颜色</label>
+                <div id="photoEyeSwatches" class="photo-eye-swatches" role="group" aria-label="眼睛颜色"></div>
+              </div>
+              <div class="photo-custom-row">
+                <label class="photo-row-label" for="photoNoseColor">鼻子颜色</label>
+                <div class="photo-nose-controls">
+                  <input id="photoNoseColor" class="photo-nose-input" type="color" value="#c46d66" aria-label="自定义鼻子颜色" />
+                  <div id="photoNosePresets" class="photo-nose-dots" role="group" aria-label="鼻色预设"></div>
+                </div>
+              </div>
+              <div class="photo-custom-row">
+                <label class="photo-row-label" for="photoEyeSize">眼睛大小</label>
+                <div class="photo-range-wrap">
+                  <input id="photoEyeSize" class="photo-range" type="range" min="0.75" max="1.35" step="0.05" value="1" />
+                  <output id="photoEyeSizeVal" for="photoEyeSize">100%</output>
+                </div>
+              </div>
+              <div class="photo-custom-row">
+                <label class="photo-row-label" for="photoCheekSize">脸部发腮</label>
+                <div class="photo-range-wrap">
+                  <input id="photoCheekSize" class="photo-range" type="range" min="0.7" max="1.45" step="0.05" value="1" />
+                  <output id="photoCheekSizeVal" for="photoCheekSize">100%</output>
+                </div>
+              </div>
+            </div>
+            <div class="photo-tab-pane" data-photo-pane="form">
+              <div class="photo-species-picker" role="group" aria-label="宠物形态">
+                <button id="photoCatType" class="photo-species-button selected" type="button" aria-pressed="true">🐱 猫咪形态</button>
+                <button id="photoDogType" class="photo-species-button" type="button" aria-pressed="false">🐶 狗狗形态</button>
+              </div>
+              <div class="photo-attributes">
+                <label class="photo-field"><span>品种</span><select id="photoBreed" class="photo-name-input"></select></label>
+                <label class="photo-field"><span>年龄</span><select id="photoAge" class="photo-name-input"><option value="auto">采用照片估算</option><option value="juvenile">幼年（幼猫 / 幼犬）</option><option value="adult">成年</option><option value="senior">老年</option></select></label>
+              </div>
+              <select id="photoEyeColor" class="visually-hidden" aria-hidden="true" tabindex="-1"></select>
+              <label class="photo-name-label" for="photoPetName">宠物名字</label>
+              <input id="photoPetName" class="photo-name-input" type="text" maxlength="16" placeholder="例如：小橘" />
+            </div>
+          </div>
+        </div>
+        <footer class="photo-sheet-footer">
+          <p id="photoGenerationStatus" class="photo-generation-status">照片和视频只在本机分析。支持单张图片，或通过短视频多帧综合毛色、眼睛与比例。</p>
+          <button id="photoGenerateButton" class="photo-generate-button" type="button" disabled>生成 3D 宠物</button>
+        </footer>
+      </section>
+    </div>
+    <div id="modelPetSheet" class="photo-sheet-backdrop model-sheet-backdrop" aria-hidden="true">
+      <section class="photo-sheet model-sheet" role="dialog" aria-modal="true" aria-labelledby="modelSheetTitle">
+        <div class="photo-sheet-grabber"></div>
+        <header class="photo-sheet-header">
+          <div><span class="eyebrow">HIGH FIDELITY MODEL</span><h2 id="modelSheetTitle">导入 3D 宠物</h2></div>
+          <button id="modelSheetClose" class="photo-sheet-close" type="button" aria-label="关闭">×</button>
+        </header>
+        <p class="photo-privacy">模型和贴图只保存在本机，不会上传。推荐 GLB，贴图可内嵌并可携带模型动画。</p>
+        <button id="modelScanButton" class="model-file-picker model-scan-button" type="button"><span>⌖</span><strong>用 iPhone 扫描我的宠物</strong><small>调用 RealityKit 扫描并在本机重建 USDZ</small></button>
+        <button id="modelChooseButton" class="model-file-picker" type="button"><span>＋</span><strong>从“文件”选择模型</strong><small id="modelFileSummary">也可多选 glTF 的 .bin、OBJ 的 .mtl 和贴图</small></button>
+        <label class="photo-name-label" for="modelForwardAxis">模型当前朝向</label>
+        <select id="modelForwardAxis" class="photo-name-input model-axis-select">
+          <option value="+Z">正面朝 +Z（常见）</option><option value="-Z">正面朝 -Z</option><option value="+X">正面朝 +X</option><option value="-X">正面朝 -X</option>
+        </select>
+        <div class="photo-species-picker" role="group" aria-label="宠物互动形态">
+          <button id="modelCatType" class="photo-species-button selected" type="button" aria-pressed="true">🐱 猫咪互动</button>
+          <button id="modelDogType" class="photo-species-button" type="button" aria-pressed="false">🐶 狗狗互动</button>
+        </div>
+        <label class="photo-name-label" for="modelPetName">给它起个名字</label>
+        <input id="modelPetName" class="photo-name-input" type="text" maxlength="16" placeholder="例如：小橘" />
+        <p id="modelImportStatus" class="photo-generation-status">支持 GLB、USDZ、glTF、OBJ、FBX 等，文件总计不超过 80 MB。静态模型会估算猫狗骨架；适用网格按机型性能和观察距离切换 LOD。</p>
+        <button id="modelImportConfirm" class="photo-generate-button" type="button" disabled>导入并创建宠物</button>
+      </section>
+    </div>
+    <div id="bubble" class="hidden"></div>
+    <div id="guestBubble" class="hidden"></div>
+    <div id="ownerBubble" class="hidden"></div>
+    <div id="guestTag" class="hidden"></div>
+    <div id="propMenu" class="glass" role="menu" hidden></div>
+    <div id="xrButtons"></div>
+    <div id="touchHint" aria-hidden="true">轻触打招呼 · 滑动抚摸 · 长按安抚</div>
+
+    <div id="start">
+      <div>
+        <h1>3D 虚拟宠物</h1>
+        <p>13 个品种 · 抚摸 · 照料 · 玩耍</p>
+        <button id="startBtn">开始</button>
+      </div>
+    </div>
+
+  </body>
+</html>
